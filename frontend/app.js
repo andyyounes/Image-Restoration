@@ -126,8 +126,8 @@ app.controller("DeblurController", function($scope,$http ,$location, $rootScope,
         $scope.restoreImage = function() {
             var imageData = $scope.originalImage.split(',')[1]; // Remove the data URL prefix
             var requestData = { image: imageData };
-            $http.post('http://localhost:5000/deblur', requestData
-            )
+            $http.post('https://image-restoration-ezh4.onrender.com/deblur', requestData)
+
             .then(function(response) {
                 $scope.restoredImage = "data:image/jpeg;base64,"+response.data.deblurred_image;                ;
 
@@ -137,4 +137,5 @@ app.controller("DeblurController", function($scope,$http ,$location, $rootScope,
             });
         };
 });
+
 
